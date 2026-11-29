@@ -75,6 +75,7 @@ resource "aws_lambda_function" "app" {
 
   environment {
     variables = {
+      PYTHON_LAZY_IMPORTS = local.python_lazy_imports
       # The demo only: what arm_reset needs to start the timer of the reset.
       RESET_SCHEDULE_NAME  = local.reset ? local.reset_schedule_name : ""
       RESET_DELAY_HOURS    = tostring(var.reset_delay_hours)
