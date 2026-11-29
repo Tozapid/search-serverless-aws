@@ -28,8 +28,11 @@ locals {
   # The model behind the inference profile: eu.amazon.x -> amazon.x.
   ai_base_model = replace(var.ai_model, "/^[a-z]+\\./", "")
 
-  # The Python of the functions; the layer is built for the same one.
-  python = "3.14"
+  # The Python of the functions; the layer is built for the same one. Their
+  # imports are lazy (PEP 810): a module loads when first used, so a cold
+  # start skips the modules a request does not need.
+  python              = "3.15"
+  python_lazy_imports = "all"
 
   # Known before the function exists, so that its policy may let it invoke
   # itself: the tick hands each collection of the queue to its own invocation.

@@ -138,6 +138,7 @@ resource "aws_lambda_function" "reset" {
 
   environment {
     variables = {
+      PYTHON_LAZY_IMPORTS     = local.python_lazy_imports
       TABLE_NAME              = aws_dynamodb_table.main.name
       USER_POOL_ID            = aws_cognito_user_pool.main.id
       ADMIN_GROUP             = aws_cognito_user_group.admins.name
