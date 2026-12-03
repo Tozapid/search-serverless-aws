@@ -305,7 +305,7 @@ class Base(unittest.TestCase):
             "USER_POOL_ID": "pool",
             "CONFIGURATION_SET": "search-demo",
             "VERSION": "v1.0.0",
-            "RELEASES_REPOSITORY": "Tozapid/search-serverless-aws",
+            "RELEASES_REPOSITORY": "Tozapid/terraform-aws-search-serverless",
             "ADMIN_GROUP": "admins",
             "AWS_LAMBDA_FUNCTION_NAME": "search-demo",
         })
@@ -1165,10 +1165,10 @@ class DigestTest(Base):
 FEED = b"""<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <entry><updated>2026-11-02T10:00:00Z</updated>
-    <link rel="alternate" type="text/html" href="https://github.com/Tozapid/search-serverless-aws/releases/tag/v1.1.0"/>
+    <link rel="alternate" type="text/html" href="https://github.com/Tozapid/terraform-aws-search-serverless/releases/tag/v1.1.0"/>
     <title>v1.1.0</title><content type="html">&lt;ul&gt;&lt;li&gt;Monthly schedule&lt;/li&gt;&lt;/ul&gt;</content></entry>
   <entry><updated>2026-10-14T10:00:00Z</updated>
-    <link rel="alternate" type="text/html" href="https://github.com/Tozapid/search-serverless-aws/releases/tag/v1.0.0"/>
+    <link rel="alternate" type="text/html" href="https://github.com/Tozapid/terraform-aws-search-serverless/releases/tag/v1.0.0"/>
     <title>v1.0.0</title><content type="html">First</content></entry>
 </feed>"""
 
@@ -1184,7 +1184,7 @@ class VersionTest(Base):
         with mock.patch.object(app.urllib.request, "urlopen", return_value=answer) as urlopen:
             status, data = self.call("GET", "/api/version")
         self.assertEqual(status, 200)
-        self.assertEqual(urlopen.call_args[0][0].full_url, "https://github.com/Tozapid/search-serverless-aws/releases.atom")
+        self.assertEqual(urlopen.call_args[0][0].full_url, "https://github.com/Tozapid/terraform-aws-search-serverless/releases.atom")
         self.assertEqual(data["version"], "v1.0.0")
         self.assertEqual(data["latest"], "v1.1.0")
         self.assertEqual([release["version"] for release in data["newer"]], ["v1.1.0"])

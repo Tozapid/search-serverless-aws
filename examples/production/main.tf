@@ -1,5 +1,5 @@
 # Production: your own domain, digests by mail, no public sign-in and no
-# reset. Pin the module to a release tag; a newer release is a change of ref.
+# reset. Pin the module to a release; a newer release is a change of version.
 terraform {
   required_version = ">= 1.10.0"
 
@@ -27,7 +27,8 @@ provider "aws" {
 }
 
 module "search" {
-  source = "git::https://github.com/Tozapid/search-serverless-aws.git?ref=v1.5.1"
+  source  = "Tozapid/search-serverless/aws"
+  version = "1.5.2"
 
   providers = {
     aws        = aws
