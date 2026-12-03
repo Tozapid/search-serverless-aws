@@ -22,7 +22,7 @@
   // The name of the site in authenticator apps.
   const ISSUER = config.issuer || "Search " + window.location.hostname;
   // The open source project of this page, linked from the sign-in page.
-  const REPOSITORY = "https://github.com/Tozapid/search-serverless-aws";
+  const REPOSITORY = "https://github.com/Tozapid/terraform-aws-search-serverless";
   // The language is the Cognito attribute "locale" of the user; the browser
   // keeps a copy so that the sign-in page speaks it too.
   const LANGUAGE_KEY = "search-language";
