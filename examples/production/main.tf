@@ -27,7 +27,7 @@ provider "aws" {
 }
 
 module "search" {
-  source = "git::https://github.com/Tozapid/search-serverless-aws.git?ref=v1.5.0"
+  source = "git::https://github.com/Tozapid/search-serverless-aws.git?ref=v1.5.1"
 
   providers = {
     aws        = aws

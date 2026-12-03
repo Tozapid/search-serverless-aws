@@ -1338,7 +1338,9 @@ class TickTest(Base):
         self.tick()
         fake = FakeBedrock()
         with mock.patch.object(app, "_bedrock", fake):
-            app.handler(self.lambda_.calls[-1], None)
+            # The collection at `start`: on the clock, a second could pass by now.
+            with mock.patch.object(app, "now_utc", return_value=start):
+                app.handler(self.lambda_.calls[-1], None)
             self.assertEqual(len(fake.requests), 1)
             status, data = self.call("GET", f"/api/searches/{search['id']}")
             self.assertEqual(data["prepared_at"], app.iso(start))
